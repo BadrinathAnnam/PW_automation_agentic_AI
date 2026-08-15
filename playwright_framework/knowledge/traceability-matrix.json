@@ -1,0 +1,92 @@
+[
+  {
+    "feature": "User Login",
+    "requirement": "Verify Login Functionality",
+    "scenario": "TC-01: Successful Login",
+    "plan_file": "test-plans/login-feature-plan.md",
+    "covered_by": "tests/auth/login.spec.ts",
+    "status": "automated",
+    "tags": ["@smoke", "@auth"],
+    "hash": "tc01-hash"
+  },
+  {
+    "feature": "User Login",
+    "requirement": "Verify Login Functionality",
+    "scenario": "TC-02: Unsuccessful Login",
+    "plan_file": "test-plans/login-feature-plan.md",
+    "covered_by": "tests/auth/login.spec.ts",
+    "status": "automated",
+    "tags": ["@smoke", "@auth"],
+    "hash": "tc02-hash"
+  },
+  {
+    "feature": "User Login",
+    "requirement": "Verify Login Functionality",
+    "scenario": "TC-03: Password Masking",
+    "plan_file": "test-plans/login-feature-plan.md",
+    "covered_by": "tests/auth/login.spec.ts",
+    "status": "automated",
+    "tags": ["@auth"],
+    "hash": "tc03-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-04: Successful Punch In",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance"],
+    "hash": "tc04-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-05: Reject Duplicate Punch In",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance"],
+    "hash": "tc05-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-06: Successful Punch Out",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance"],
+    "hash": "tc06-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-07: GPS Permission Denied",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance", "@edge-case"],
+    "hash": "tc07-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-08: Daily Overtime",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance"],
+    "hash": "tc08-hash"
+  },
+  {
+    "feature": "Attendance Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-09: Monthly Overtime",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/tracking.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance"],
+    "hash": "tc09-hash"
+  }
+]

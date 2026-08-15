@@ -1,0 +1,76 @@
+pipeline {
+    agent {
+        // Runs on a Docker container or a Jenkins agent equipped with Node.js
+        docker { 
+            image 'mcr.microsoft.com/playwright:v1.49.0-noble' 
+        }
+    }
+
+    environment {
+        // Switch between QA, STAGING, or PRODUCTION dynamically
+        TEST_ENV = 'QA'
+        CI       = 'true'
+    }
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                // Pulls down the latest framework code from GitHub/GitLab
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                echo 'Installing project dependencies...'
+                // npm ci is faster and cleaner for CI servers than npm install
+                sh 'npm ci'
+            }
+        }
+
+        stage('Execute Playwright Tests') {
+            steps {
+                echo "Running Playwright Automation Suites against ${TEST_ENV} (Sharded)..."
+                script {
+                    def shards = [1, 2, 3, 4]
+                    def parallelSteps = [:]
+                    
+                    for (int i in shards) {
+                        def shardId = i
+                        parallelSteps["Shard ${shardId}"] = {
+                            sh "npx playwright test --shard=${shardId}/4"
+                        }
+                    }
+                    parallel parallelSteps
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Archiving test execution artifacts...'
+            
+            // 1. Publishes the beautiful Playwright HTML Report directly onto the Jenkins dashboard
+            publishHTML(target: [
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright E2E HTML Report'
+            ])
+
+            // 2. Safely backs up raw screenshots/videos/traces for debugging failures
+            archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+        }
+        
+        success {
+            echo 'Success: All automated regression checks passed cleanly!'
+        }
+        
+        failure {
+            echo 'Alert: Regression failures detected in the test suite.'
+            // Optional: You can insert slackSend or mail steps here to notify the engineering team
+        }
+    }
+}

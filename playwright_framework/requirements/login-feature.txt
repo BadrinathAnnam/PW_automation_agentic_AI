@@ -1,0 +1,6 @@
+Feature: User Login
+Description:
+Users should be able to log in with valid credentials.
+- If credentials are valid, redirect to Dashboard.
+- If credentials are invalid, show an error message "Invalid credentials".
+- Password field must mask input.

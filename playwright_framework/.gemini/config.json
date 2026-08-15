@@ -1,0 +1,17 @@
+{
+  "project": {
+    "name": "Playwright TypeScript Automation Framework",
+    "type": "Test Automation",
+    "primaryLanguage": "TypeScript"
+  },
+  "agent": {
+    "systemInstructions": "Act as a Lead SDET. Analyze code based on modern Playwright E2E testing paradigms. Ensure all generated test scripts leverage custom fixtures and strict TypeScript path aliases.",
+    "rulesFile": ".gemini/qa-rules.md"
+  },
+  "exclude": [
+    "**/node_modules/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/dist/**"
+  ]
+}

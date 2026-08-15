@@ -1,0 +1,22 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:playwright/recommended"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["@typescript-eslint", "playwright"],
+  "rules": {
+    "playwright/no-wait-for-timeout": "error",
+    "playwright/missing-playwright-await": "error",
+    "no-console": "warn"
+  }
+}
+
+
+

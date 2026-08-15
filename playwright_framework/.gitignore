@@ -1,0 +1,36 @@
+# ==========================================
+# Dependencies & Build Output
+# ==========================================
+node_modules/
+dist/
+.tmp/
+
+# ==========================================
+# Playwright Specific Artifacts (Massive Files)
+# ==========================================
+test-results/
+playwright-report/
+blob-report/
+playwright/.local-browsers/
+
+# ==========================================
+# Environment Variables & Sensitive Data
+# ==========================================
+.env
+.env.*
+!.env.example
+config/credentials.private.json
+
+# ==========================================
+# Local System & IDE Configurations
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
