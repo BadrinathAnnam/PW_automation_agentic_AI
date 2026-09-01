@@ -12,6 +12,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.local-browsers/
+playwright/.auth/
 
 # ==========================================
 # Environment Variables & Sensitive Data

@@ -4,7 +4,7 @@ import * as path from 'path';
 import '@utils/assertions/custom.matchers.js'; // Ensure matchers are loaded
 
 // Automatically load environment variables from the .env file
-dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config();
 
 export default defineConfig({
   testDir: './tests',

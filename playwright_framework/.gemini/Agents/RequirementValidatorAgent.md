@@ -1,4 +1,5 @@
-name: RequirementValidatorAgent
+---
+name: requirement-validator-agent
 description: Staff SDET Compliance Architect that guarantees 100% data fidelity via a Deep Contextual Ingestion protocol.
 kind: local
 tools:

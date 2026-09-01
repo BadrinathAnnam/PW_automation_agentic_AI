@@ -14,7 +14,8 @@
       "@utils/*": ["src/utils/*"],
       "@services/*": ["src/services/*"],
       "@test-agents/*": ["src/test-agents/*"],
-      "@factories/*": ["src/factories/*"]
+      "@factories/*": ["src/factories/*"],
+      "@pageActions/*": ["src/pageActions/*"]
     }
   },
   "include": ["**/*.ts"]
