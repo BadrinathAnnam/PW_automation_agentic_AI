@@ -10,6 +10,7 @@
     "test:headed": "npx playwright test --headed",
     "test:ui": "npx playwright test --ui",
     "test:auth": "npx playwright test tests/auth/",
+    "lint:plans": "node scripts/lint-test-plans.js",
     "report": "npx playwright show-report"
   },
   "devDependencies": {

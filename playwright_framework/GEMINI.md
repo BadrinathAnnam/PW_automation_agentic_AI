@@ -19,6 +19,7 @@ This file serves as the single source of truth for architectural standards, codi
 
 ## 3. Development Workflow
 *   **Requirements Validation:** All new requirements must pass the `@RequirementValidatorAgent` before being processed by the `@TestPlanAgent`.
+*   **Mandatory Test Plan Schema:** All test plans in `test-plans/` MUST strictly adhere to the 4-Part Schema (`1. Category & Tags`, `2. Pre-Conditions`, `3. Scenario (Gherkin)`, `4. Expected Outcome`). Running `node scripts/lint-test-plans.js` must pass with 0 errors.
 *   **AI-Assisted Development:** Use the `locator-agent` for generating resilient locators. Always verify the agent's output against these quality rules.
 *   **Branching:** [PLACEHOLDER - E.g., `feature/`, `fix/`, `chore/`]
 *   **Commit Messages:** [PLACEHOLDER - E.g., Conventional Commits format]
