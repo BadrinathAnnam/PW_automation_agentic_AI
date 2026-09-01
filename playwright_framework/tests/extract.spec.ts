@@ -1,5 +1,8 @@
 
 import { test } from '@playwright/test';
+import { loginData } from '@utils/testData/login.js';
+
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test('extract elements', async ({ page }) => {
   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login', { waitUntil: 'networkidle' });

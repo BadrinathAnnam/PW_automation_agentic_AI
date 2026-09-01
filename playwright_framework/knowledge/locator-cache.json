@@ -1,0 +1,59 @@
+{
+  "LoginPage": {
+    "usernameInput": "page.getByPlaceholder('Username')",
+    "passwordInput": "page.getByPlaceholder('Password')",
+    "loginButton": "page.getByRole('button', { name: 'Login' })",
+    "invalidCredentialsAlert": "page.getByRole('alert')",
+    "requiredFieldErrors": "page.locator('.oxd-input-field-error-message')",
+    "forgotPasswordLink": "page.getByText('Forgot your password?')"
+  },
+  "DashboardPage": {
+    "dashboardGrid": "page.locator('.orangehrm-dashboard-grid')",
+    "timeAtWorkCard": "page.locator('.orangehrm-dashboard-widget', { hasText: 'Time at Work' })",
+    "punchInOutShortcut": "this.timeAtWorkCard.locator('button.oxd-icon-button, i.bi-stopwatch').first()",
+    "assignLeaveShortcut": "page.getByRole('button', { name: 'Assign Leave' })",
+    "leaveListShortcut": "page.getByRole('button', { name: 'Leave List' })",
+    "timesheetsShortcut": "page.getByRole('button', { name: 'Timesheets' })"
+  },
+  "PIMPage": {
+    "employeeListTab": "page.getByRole('link', { name: 'Employee List' })",
+    "addEmployeeTab": "page.getByRole('link', { name: 'Add Employee' })",
+    "firstNameInput": "page.getByPlaceholder('First Name')",
+    "middleNameInput": "page.getByPlaceholder('Middle Name')",
+    "lastNameInput": "page.getByPlaceholder('Last Name')",
+    "employeeIdInput": "page.locator('.oxd-input-group:has-text(\"Employee Id\") input')",
+    "saveButton": "page.getByRole('button', { name: 'Save' })",
+    "employeeNameSearchInput": "page.locator('.oxd-input-group:has-text(\"Employee Name\") input').first()",
+    "searchButton": "page.getByRole('button', { name: 'Search' })",
+    "tableContainer": "page.locator('.oxd-table')",
+    "tableRows": "page.locator('.oxd-table-card')"
+  },
+  "AttendancePage": {
+    "punchInOutOption": "page.getByRole('menuitem', { name: 'Punch In/Out' })",
+    "myRecordsOption": "page.getByRole('menuitem', { name: 'My Records' })",
+    "dateInput": "page.locator('.oxd-input-group:has-text(\"Date\") input')",
+    "timeInput": "page.locator('.oxd-input-group:has-text(\"Time\") input')",
+    "noteTextarea": "page.getByPlaceholder('Type here')",
+    "inButton": "page.getByRole('button', { name: 'In' })",
+    "outButton": "page.getByRole('button', { name: 'Out' })",
+    "recordsTable": "page.locator('.oxd-table')"
+  },
+  "LeavePage": {
+    "applyTab": "page.getByRole('link', { name: 'Apply' })",
+    "leaveListTab": "page.getByRole('link', { name: 'Leave List' })",
+    "leaveTypeDropdown": "page.locator('.oxd-select-text').first()",
+    "fromDateInput": "page.locator('.oxd-input-group:has-text(\"From Date\") input')",
+    "toDateInput": "page.locator('.oxd-input-group:has-text(\"To Date\") input')",
+    "commentsTextarea": "page.locator('textarea').first()",
+    "applyButton": "page.getByRole('button', { name: 'Apply' })",
+    "leaveRecordsTable": "page.locator('.oxd-table')"
+  },
+  "AdminPage": {
+    "usernameSearchInput": "page.locator('.oxd-input-group:has-text(\"Username\") input')",
+    "userRoleDropdown": "page.locator('.oxd-input-group:has-text(\"User Role\") .oxd-select-text')",
+    "searchButton": "page.getByRole('button', { name: 'Search' })",
+    "addUserButton": "page.getByRole('button', { name: 'Add' })",
+    "userTable": "page.locator('.oxd-table')",
+    "userRecordCards": "page.locator('.oxd-table-card')"
+  }
+}
