@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  playwright-e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: orangehrms-playwright-runner:latest
+    container_name: orangehrms-playwright-e2e
+    environment:
+      - CI=true
+      - BASE_URL=https://opensource-demo.orangehrmlive.com
+      - QA_USER_EMAIL=Admin
+      - QA_USER_PASSWORD=admin123
+    volumes:
+      # Mount report and test results back to host machine
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+    network_mode: "host"
+    ipc: host
