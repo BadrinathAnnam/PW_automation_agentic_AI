@@ -1,0 +1,15 @@
+# ==============================================================================
+# GitHub Code Owners Configuration
+# Single Source of Truth for Repository Governance & Approval Authority
+# ==============================================================================
+
+# The owner listed below is the sole required reviewer for all pull requests:
+* @BadrinathAnnam
+
+# Specific critical areas:
+/.github/           @BadrinathAnnam
+/.gemini/           @BadrinathAnnam
+/test-plans/        @BadrinathAnnam
+/knowledge/         @BadrinathAnnam
+/src/               @BadrinathAnnam
+/tests/             @BadrinathAnnam

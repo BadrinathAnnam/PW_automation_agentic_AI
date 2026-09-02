@@ -10,6 +10,11 @@
     "test:headed": "npx playwright test --headed",
     "test:ui": "npx playwright test --ui",
     "test:auth": "npx playwright test tests/auth/",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
+    "lint:plans": "node scripts/lint-test-plans.js",
+    "dashboard": "node scripts/generate-dashboard.js",
+    "pre-commit": "node scripts/lint-test-plans.js && npx tsc --noEmit",
     "report": "npx playwright show-report"
   },
   "devDependencies": {

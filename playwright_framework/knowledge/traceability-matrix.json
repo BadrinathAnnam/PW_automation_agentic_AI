@@ -1,92 +1,922 @@
 [
   {
-    "feature": "User Login",
-    "requirement": "Verify Login Functionality",
-    "scenario": "TC-01: Successful Login",
+    "feature": "User Authentication",
+    "requirement": "OrangeHRMS Authentication",
+    "scenario": "TC-AUTH-001: Successful Login with Valid Credentials",
     "plan_file": "test-plans/login-feature-plan.md",
     "covered_by": "tests/auth/login.spec.ts",
     "status": "automated",
     "tags": ["@smoke", "@auth"],
-    "hash": "tc01-hash"
+    "hash": "auth01-hash"
   },
   {
-    "feature": "User Login",
-    "requirement": "Verify Login Functionality",
-    "scenario": "TC-02: Unsuccessful Login",
+    "feature": "User Authentication",
+    "requirement": "OrangeHRMS Authentication",
+    "scenario": "TC-AUTH-002: Error Alert on Invalid Credentials",
     "plan_file": "test-plans/login-feature-plan.md",
     "covered_by": "tests/auth/login.spec.ts",
     "status": "automated",
-    "tags": ["@smoke", "@auth"],
-    "hash": "tc02-hash"
+    "tags": ["@negative", "@auth"],
+    "hash": "auth02-hash"
   },
   {
-    "feature": "User Login",
-    "requirement": "Verify Login Functionality",
-    "scenario": "TC-03: Password Masking",
-    "plan_file": "test-plans/login-feature-plan.md",
-    "covered_by": "tests/auth/login.spec.ts",
+    "feature": "Employee Management",
+    "requirement": "PIM Employee Management",
+    "scenario": "TC-PIM-001: Add New Employee with Dynamic Data",
+    "plan_file": "test-plans/pim-feature-plan.md",
+    "covered_by": "tests/pim/employee.spec.ts",
     "status": "automated",
-    "tags": ["@auth"],
-    "hash": "tc03-hash"
+    "tags": ["@smoke", "@pim"],
+    "hash": "pim01-hash"
   },
   {
-    "feature": "Attendance Tracking",
-    "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-04: Successful Punch In",
-    "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
-    "status": "planned",
-    "tags": ["@attendance"],
-    "hash": "tc04-hash"
+    "feature": "Employee Management",
+    "requirement": "PIM Employee Management",
+    "scenario": "TC-PIM-002: Search Existing Employee by ID",
+    "plan_file": "test-plans/pim-feature-plan.md",
+    "covered_by": "tests/pim/employee.spec.ts",
+    "status": "automated",
+    "tags": ["@regression", "@pim"],
+    "hash": "pim02-hash"
   },
   {
-    "feature": "Attendance Tracking",
-    "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-05: Reject Duplicate Punch In",
-    "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
-    "status": "planned",
-    "tags": ["@attendance"],
-    "hash": "tc05-hash"
+    "feature": "Leave Management",
+    "requirement": "OrangeHRMS Leave Management",
+    "scenario": "TC-LVE-001: Apply for Leave with Dynamic Date Range",
+    "plan_file": "test-plans/leave-feature-plan.md",
+    "covered_by": "tests/leave/leave.spec.ts",
+    "status": "automated",
+    "tags": ["@smoke", "@leave"],
+    "hash": "lve01-hash"
   },
   {
-    "feature": "Attendance Tracking",
-    "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-06: Successful Punch Out",
-    "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
-    "status": "planned",
-    "tags": ["@attendance"],
-    "hash": "tc06-hash"
+    "feature": "Admin Management",
+    "requirement": "OrangeHRMS User Administration",
+    "scenario": "TC-ADM-001: Search System Users by Username and Role",
+    "plan_file": "test-plans/admin-feature-plan.md",
+    "covered_by": "tests/admin/admin.spec.ts",
+    "status": "automated",
+    "tags": ["@smoke", "@admin"],
+    "hash": "adm01-hash"
   },
   {
-    "feature": "Attendance Tracking",
+    "feature": "Shift Configuration & Punch Operations",
     "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-07: GPS Permission Denied",
+    "scenario": "TC-ATT-001: Shift 1 (07:00 - 16:00) On-Time Punch In and Punch Out",
     "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
+    "covered_by": "tests/attendance/attendance.spec.ts",
     "status": "planned",
-    "tags": ["@attendance", "@edge-case"],
-    "hash": "tc07-hash"
+    "tags": ["@smoke", "@attendance", "@shift1"],
+    "hash": "att001-hash"
   },
   {
-    "feature": "Attendance Tracking",
+    "feature": "Shift Configuration & Punch Operations",
     "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-08: Daily Overtime",
+    "scenario": "TC-ATT-002: Shift 5 (16:00 - 01:00 Next Day) Midnight Crossing Calculation",
     "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
+    "covered_by": "tests/attendance/attendance.spec.ts",
     "status": "planned",
-    "tags": ["@attendance"],
-    "hash": "tc08-hash"
+    "tags": ["@boundary", "@attendance", "@shift5"],
+    "hash": "att002-hash"
   },
   {
-    "feature": "Attendance Tracking",
+    "feature": "Shift Configuration & Punch Operations",
     "requirement": "HRMS Attendance and Location Tracking",
-    "scenario": "TC-09: Monthly Overtime",
+    "scenario": "TC-ATT-003: Flexible Attendance - Unrestricted Punch In/Out (BR01, BR02)",
     "plan_file": "test-plans/attendance-tracking-plan.md",
-    "covered_by": "tests/attendance/tracking.spec.ts",
+    "covered_by": "tests/attendance/attendance.spec.ts",
     "status": "planned",
-    "tags": ["@attendance"],
-    "hash": "tc09-hash"
+    "tags": ["@functional", "@attendance", "@flexible"],
+    "hash": "att003-hash"
+  },
+  {
+    "feature": "Shift Configuration & Punch Operations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-004: Negative - Duplicate Punch In Without Prior Punch Out",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@attendance"],
+    "hash": "att004-hash"
+  },
+  {
+    "feature": "Shift Configuration & Punch Operations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-005: Negative - Punch Out Attempt Without Active Punch In",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@attendance"],
+    "hash": "att005-hash"
+  },
+  {
+    "feature": "Shift Configuration & Punch Operations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-006: Shift Assignment - Shifts 2, 3, 4 Verification",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@regression", "@attendance"],
+    "hash": "att006-hash"
+  },
+  {
+    "feature": "Shift Configuration & Punch Operations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-007: Punch Note Logging & Visibility",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@functional", "@attendance"],
+    "hash": "att007-hash"
+  },
+  {
+    "feature": "Shift Configuration & Punch Operations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-008: Auto-Recovery from Network Disconnection during Punch",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@resilience", "@attendance"],
+    "hash": "att008-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-001: Exact 9-Hour Boundary - Zero Daily Shortfall / Zero Daily OT",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@calculation"],
+    "hash": "calc001-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-002: Daily Shortfall Boundary (8h 59m)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@calculation"],
+    "hash": "calc002-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-003: Daily Overtime Boundary (9h 01m)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@calculation"],
+    "hash": "calc003-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-004: Daily Extended Overtime (14 Hours Total Duration)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@calculation", "@ot"],
+    "hash": "calc004-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-005: Monthly Target Boundary (234 Hours Baseline across 26 Working Days)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@monthly"],
+    "hash": "calc005-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-006: Monthly Overtime Calculation (> 234 Hours Target)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@monthly", "@ot"],
+    "hash": "calc006-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-007: Monthly Shortfall Calculation (< 234 Hours Target)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@monthly", "@shortfall"],
+    "hash": "calc007-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-008: Fractional Punch Calculation Precision (Rounding to 2 Decimal Places)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@precision", "@calculation"],
+    "hash": "calc008-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-009: Multiple Punch Sessions in a Single Day (Split Shifts)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@split-shift", "@calculation"],
+    "hash": "calc009-hash"
+  },
+  {
+    "feature": "Working Hour & OT Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-CALC-010: Zero Duration Punch In/Out Trap",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@edge-case", "@calculation"],
+    "hash": "calc010-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-001: Standard Sunday Full Shift Working Hours (All Hours Count as OT)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@critical", "@sunday-ot"],
+    "hash": "sun001-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-002: Sunday Short Duration Working Hours (4 Hours)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@sunday-ot"],
+    "hash": "sun002-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-003: Sunday Extended Hours (> 9 Hours on Sunday)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@sunday-ot"],
+    "hash": "sun003-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-004: Sunday OT Independence from Monthly 234h Target",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@business-rule", "@sunday-ot"],
+    "hash": "sun004-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-005: Sunday Midnight Boundary (Saturday Shift extending into Sunday)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@sunday-ot"],
+    "hash": "sun005-hash"
+  },
+  {
+    "feature": "Sunday Priority Overtime",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SUN-006: Sunday Shift crossing into Monday Morning",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@sunday-ot"],
+    "hash": "sun006-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-001: Punch In Location Capture Inside 500m Geofence",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@geofence", "@smoke"],
+    "hash": "geo001-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-002: Punch In Outside 500m Geofence (Boundary Check at 501m)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@geofence", "@boundary"],
+    "hash": "geo002-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-003: Hourly GPS Location Tracking (1-Hour Interval Verification)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@geofence", "@interval"],
+    "hash": "geo003-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-004: Punch Out GPS Location & Total Distance Calculation",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@geofence"],
+    "hash": "geo004-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-005: Exact 500m Geofence Boundary Check (499m vs 501m)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@geofence"],
+    "hash": "geo005-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-006: GPS Permission Denied / Mock Location Detection",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@geofence"],
+    "hash": "geo006-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-007: Admin Real-Time Tracking Dashboard Verification",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@admin", "@geofence"],
+    "hash": "geo007-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-008: Geofence Configuration Update in Settings Module",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@admin", "@settings"],
+    "hash": "geo008-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-009: Multi-Branch Hospital Geofencing Verification",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@geofence", "@multi-branch"],
+    "hash": "geo009-hash"
+  },
+  {
+    "feature": "GPS & 500m Geofencing Tracking",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-GEO-010: Fraudulent Impossible Travel Speed Trap",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@fraud"],
+    "hash": "geo010-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-001: Record Field Visit with All Mandatory Fields",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@smoke", "@field-visit"],
+    "hash": "fvd001-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-002: Record Field Visit with Optional Next Follow-up Date",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@field-visit"],
+    "hash": "fvd002-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-003: Negative - Missing Mandatory Fields in Field Visit",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@field-visit"],
+    "hash": "fvd003-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-004: Multiple Field Visits in a Single Day (Sequential Visits)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@field-visit"],
+    "hash": "fvd004-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-005: Field Visit Outcome Status Transitions",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@state-transition", "@field-visit"],
+    "hash": "fvd005-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-006: Field Visit Summary Report by Hospital Name Filter",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@report", "@field-visit"],
+    "hash": "fvd006-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-001: Apply and Approve Leave Workflow across All 6 Leave Types",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@leave", "@smoke"],
+    "hash": "lve001-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-002: Unapproved / Rejected Leave Automatically Converted to LOP (BR09)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@critical", "@leave", "@lop"],
+    "hash": "lve002-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-003: Direct LOP (Leave Without Pay) Application",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@leave", "@lop"],
+    "hash": "lve003-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-004: Half-Day Leave Calculation (4.5h Regular + 4.5h Leave Credit)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@calculation", "@leave"],
+    "hash": "lve004-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-005: Negative - Overlapping Leave Applications",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@leave"],
+    "hash": "lve005-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-006: Permission Leave Duration Boundary Check (Max 2 Hours)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@boundary", "@leave"],
+    "hash": "lve006-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-007: Leave Balance Exhaustion Check",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@leave"],
+    "hash": "lve007-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-008: Sunday Sandwich Rule Check",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@edge-case", "@leave"],
+    "hash": "lve008-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-009: Compensatory Off (Comp-Off) Grant for Working on Sunday",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@leave", "@comp-off"],
+    "hash": "lve009-hash"
+  },
+  {
+    "feature": "Leave Management & LOP Fallback",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-LVE-010: Maternity / Paternity Extended Leave Locking",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@leave", "@maternity"],
+    "hash": "lve010-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-001: Submit Timesheet with All Mandatory Fields",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@smoke", "@timesheet"],
+    "hash": "tms001-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-002: Negative - Timesheet Submission with Missing Mandatory Fields",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@timesheet"],
+    "hash": "tms002-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-003: HR Admin Approves Daily Timesheet",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@workflow", "@timesheet"],
+    "hash": "tms003-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-004: HR Admin Requests Changes on Timesheet",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@workflow", "@timesheet"],
+    "hash": "tms004-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-005: Timesheet Total Hours Reconciliation with Attendance Hours",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@reconciliation", "@timesheet"],
+    "hash": "tms005-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-006: Timesheet Productivity Report by Project and Task",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@report", "@timesheet"],
+    "hash": "tms006-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-007: Granular 15-Minute Timesheet Task Increments (0.25h)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@timesheet", "@granular"],
+    "hash": "tms007-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-008: Future-Dated Timesheet Submission Block",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@negative", "@timesheet"],
+    "hash": "tms008-hash"
+  },
+  {
+    "feature": "Daily Timesheet Workflow",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-TMS-009: Timesheet Under-Allocation Warning",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@warning", "@timesheet"],
+    "hash": "tms009-hash"
+  },
+  {
+    "feature": "Attendance Regularization",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-REG-001: Employee Submits Regularization Request for Forgotten Punch In",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@regularization", "@workflow"],
+    "hash": "reg001-hash"
+  },
+  {
+    "feature": "Attendance Regularization",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-REG-002: Rejection of Regularization Request Past Payroll Cut-off",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@regularization", "@cutoff"],
+    "hash": "reg002-hash"
+  },
+  {
+    "feature": "Attendance Regularization",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-REG-003: Maximum Regularization Limits Per Calendar Month (Max 3 Allowed)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@regularization", "@quota"],
+    "hash": "reg003-hash"
+  },
+  {
+    "feature": "PIM & Lifecycle Integrations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-PIM-01: Terminated Employee Immediate Session Revocation",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@integration", "@security", "@pim"],
+    "hash": "intpim01-hash"
+  },
+  {
+    "feature": "PIM & Lifecycle Integrations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-PIM-02: Shift Reassignment Mid-Day Calculation",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@integration", "@shift-change"],
+    "hash": "intpim02-hash"
+  },
+  {
+    "feature": "PIM & Lifecycle Integrations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-PIM-03: Mid-Month New Hire Pro-Rata Monthly Baseline",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@integration", "@pro-rata"],
+    "hash": "intpim03-hash"
+  },
+  {
+    "feature": "Cross-Module Triangulation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-LVE-01: The 'Ghost Punch' Trap (Punching in on Approved Leave)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@triangulation", "@leave"],
+    "hash": "intlve01-hash"
+  },
+  {
+    "feature": "Cross-Module Triangulation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-LVE-02: Retroactive Leave Approval with LOP Auto-Reversal",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@triangulation", "@lop-reversal"],
+    "hash": "intlve02-hash"
+  },
+  {
+    "feature": "Cross-Module Triangulation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-LVE-03: Timesheet Submission Blocked on Approved Full-Day Leave Date",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@triangulation", "@timesheet-leave"],
+    "hash": "intlve03-hash"
+  },
+  {
+    "feature": "Cross-Module Triangulation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-FVD-01: Field Visit Logged Outside Punch Hours",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@triangulation", "@field-visit"],
+    "hash": "intfvd01-hash"
+  },
+  {
+    "feature": "Cross-Module Triangulation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-FVD-02: GPS Audit Anomaly (Claimed Address vs. Actual GPS Breadcrumb)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@audit-anomaly", "@fraud-detection"],
+    "hash": "intfvd02-hash"
+  },
+  {
+    "feature": "Hardware & Clock Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-HW-01: Client Device Timezone / System Clock Tampering",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@clock-tamper", "@security"],
+    "hash": "inthw01-hash"
+  },
+  {
+    "feature": "Hardware & Clock Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-INT-HW-02: Device Battery Death & Telemetry Gap Recovery",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@battery-death", "@telemetry-gap"],
+    "hash": "inthw02-hash"
+  },
+  {
+    "feature": "Continuous & Date Boundary Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-EDGE-001: Continuous 24-Hour Emergency Shift Calculation",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@edge-case", "@24-hour-shift"],
+    "hash": "edge001-hash"
+  },
+  {
+    "feature": "Continuous & Date Boundary Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-EDGE-002: Shift 5 Extended Overtime into Next Morning Shift",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@night-shift", "@extended-ot"],
+    "hash": "edge002-hash"
+  },
+  {
+    "feature": "Continuous & Date Boundary Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-EDGE-003: Month-End Midnight Crossing Punch",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@month-end", "@midnight-crossing"],
+    "hash": "edge003-hash"
+  },
+  {
+    "feature": "Continuous & Date Boundary Traps",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-EDGE-004: Leap Year (Feb 29) Working Hours Calculation",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@leap-year"],
+    "hash": "edge004-hash"
+  },
+  {
+    "feature": "RBAC & Security",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-001: RBAC - Employee Cannot Access HR Admin Settings or Approve Own Requests",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@rbac"],
+    "hash": "sec001-hash"
+  },
+  {
+    "feature": "RBAC & Security",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-002: RBAC - CEO vs HR Admin Access Verification",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@rbac"],
+    "hash": "sec002-hash"
+  },
+  {
+    "feature": "Concurrency & Audit Trail",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-003: Concurrency - Simultaneous Web and Mobile Punch Requests",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@concurrency"],
+    "hash": "sec003-hash"
+  },
+  {
+    "feature": "Concurrency & Audit Trail",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-004: Concurrency - Simultaneous Timesheet Edit while HR Approves",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@concurrency"],
+    "hash": "sec004-hash"
+  },
+  {
+    "feature": "Payroll Consolidation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-005: Payroll-Ready Consolidated Export (All 6 Core Metrics)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@payroll", "@critical"],
+    "hash": "sec005-hash"
+  },
+  {
+    "feature": "Payroll Consolidation",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-006: Audit Trail & Tamper-Proof Logging",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@audit"],
+    "hash": "sec006-hash"
+  },
+  {
+    "feature": "Non-Functional Verification",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-007: Non-Functional - Location Sync Performance under 30 Seconds",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@performance"],
+    "hash": "sec007-hash"
+  },
+  {
+    "feature": "Non-Functional Verification",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-008: Security - Data Encryption in Transit (TLS 1.2+) & Sensitive Field Masking",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security"],
+    "hash": "sec008-hash"
+  },
+  {
+    "feature": "Injection & Attack Vectors",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-009: Security - XSS and SQL Injection Payload Injection in Note Fields",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@sqli-xss"],
+    "hash": "sec009-hash"
+  },
+  {
+    "feature": "Injection & Attack Vectors",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-010: Security - Replay Attack Prevention on Signed Punch API Telemetry",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@replay-attack"],
+    "hash": "sec010-hash"
   }
 ]

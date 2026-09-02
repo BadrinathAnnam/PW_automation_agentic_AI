@@ -1,0 +1,72 @@
+name: Playwright Enterprise CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  quality-gates:
+    name: 🛡️ Pre-Flight Quality Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: 1. Validate Test Plan Schemas
+        run: npm run lint:plans
+
+      - name: 2. Verify TypeScript Compilation (Type Check)
+        run: npx tsc --noEmit
+
+  e2e-tests:
+    name: 🚀 Distributed E2E Test Execution
+    needs: quality-gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers with Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Execute Auth Setup & Test Shard
+        run: npx playwright test --shard=${{ matrix.shard }}/4
+        env:
+          BASE_URL: ${{ secrets.BASE_URL || 'https://opensource-demo.orangehrmlive.com' }}
+          QA_USER_EMAIL: ${{ secrets.QA_USER_EMAIL || 'Admin' }}
+          QA_USER_PASSWORD: ${{ secrets.QA_USER_PASSWORD || 'admin123' }}
+          CI: true
+
+      - name: Upload Test Artifacts (Reports, Traces & Screenshots)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 30
