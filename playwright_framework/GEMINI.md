@@ -18,11 +18,13 @@ This file serves as the single source of truth for architectural standards, codi
 *   **No Static Sleep:** Using `page.waitForTimeout()` is strictly forbidden. Use Playwright’s auto-waiting assertions (e.g., `await expect(locator).toBeVisible()`).
 
 ## 3. Development Workflow
+*   **Master Orchestration:** The `@AutonomousQAOrchestrator` acts as the single entry point to autonomously coordinate requirements validation, test plan synthesis, POM code generation, self-healing execution, traceability updates, and PR creation.
 *   **Requirements Validation:** All new requirements must pass the `@RequirementValidatorAgent` before being processed by the `@TestPlanAgent`.
 *   **Mandatory Test Plan Schema:** All test plans in `test-plans/` MUST strictly adhere to the 4-Part Schema (`1. Category & Tags`, `2. Pre-Conditions`, `3. Scenario (Gherkin)`, `4. Expected Outcome`). Running `node scripts/lint-test-plans.js` must pass with 0 errors.
 *   **AI-Assisted Development:** Use the `locator-agent` for generating resilient locators. Always verify the agent's output against these quality rules.
-*   **Branching:** [PLACEHOLDER - E.g., `feature/`, `fix/`, `chore/`]
-*   **Commit Messages:** [PLACEHOLDER - E.g., Conventional Commits format]
+*   **Pull Request & Release Gate:** All PRs/MRs must be validated and created via `@PullRequestAgent` ensuring pre-commit checks pass and traceability links are generated.
+*   **Branching:** `feature/<module>-<feature-name>`, `fix/<module>-<bug-name>`, `chore/<task-name>`
+*   **Commit Messages:** Conventional Commits format (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`)
 
 ## 4. Documentation & Maintenance
 *   All new modules must be documented with brief JSDoc comments explaining purpose and key methods.

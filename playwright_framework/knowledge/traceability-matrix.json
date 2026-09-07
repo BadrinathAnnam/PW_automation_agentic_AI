@@ -918,5 +918,65 @@
     "status": "planned",
     "tags": ["@security", "@replay-attack"],
     "hash": "sec010-hash"
+  },
+  {
+    "feature": "Shift Configuration & Late Calculations",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-ATT-009: Late Arrival Tagging in Flexible Attendance (Late Report vs Duration)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@attendance", "@late-punch"],
+    "hash": "att009-hash"
+  },
+  {
+    "feature": "Admin Settings Module",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SET-001: Settings Module: Configure Shift Grace Periods & Annual Leave Quotas",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@admin", "@settings"],
+    "hash": "set001-hash"
+  },
+  {
+    "feature": "RBAC & Security",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-011: Web Self-Service Access Control for Field Marketing Employees",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@rbac"],
+    "hash": "sec011-hash"
+  },
+  {
+    "feature": "Field Visit Recording",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-FVD-007: Field Visit Follow-up Date Automated Reminder Trigger",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@field-visit", "@notification"],
+    "hash": "fvd007-hash"
+  },
+  {
+    "feature": "Admin Reporting Module",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-RPT-004: Multi-Dimensional Report Aggregations (By Hospital & By Employee)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@report", "@analytics"],
+    "hash": "rpt004-hash"
+  },
+  {
+    "feature": "Non-Functional Verification",
+    "requirement": "HRMS Attendance and Location Tracking",
+    "scenario": "TC-SEC-012: Non-Functional: Database Data-at-Rest Encryption (AES-256)",
+    "plan_file": "test-plans/attendance-tracking-plan.md",
+    "covered_by": "tests/attendance/attendance.spec.ts",
+    "status": "planned",
+    "tags": ["@security", "@data-at-rest"],
+    "hash": "sec012-hash"
   }
 ]
