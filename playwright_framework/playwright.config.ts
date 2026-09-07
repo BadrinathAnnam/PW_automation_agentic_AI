@@ -15,10 +15,24 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0, // Retry failed tests twice on CI server only
   workers: process.env.CI ? 4 : undefined, // Control parallel threads
 
-  // Reporting output locations (keeps project clean)
+  // Enterprise Multi-Tier Reporting Stack
   reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['list'] // Standard readable console output
+    ['list'], // Standard readable console output
+    ['html', { outputFolder: 'playwright-report', open: 'never' }], // Deep interactive Playwright HTML & Trace report
+    ['allure-playwright', { 
+      detail: true, 
+      outputFolder: 'allure-results',
+      suiteTitle: true,
+      environmentInfo: {
+        Framework: 'Playwright TypeScript Enterprise',
+        Target_App: 'OrangeHRM',
+        Environment: process.env.ENV || 'QA',
+        Node_Version: process.version
+      }
+    }], // Rich visual trend & failure analysis dashboard
+    ['junit', { outputFile: 'test-results/junit-results.xml' }], // Machine-readable CI test summary
+    ['json', { outputFile: 'test-results/results.json' }], // Structured JSON feed for AI agent root cause triage
+    ...(process.env.CI ? [['github']] as any : []) // Inline PR code diff annotations in CI
   ],
 
   use: {

@@ -5,6 +5,39 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    # Nightly regression run at 2:00 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target Environment'
+        required: true
+        default: 'qa'
+        type: choice
+        options:
+          - qa
+          - staging
+          - demo
+      test_type:
+        description: 'Test Suite / Tag Filter'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - 'all'
+          - '@smoke'
+          - '@regression'
+      browser:
+        description: 'Target Browser Project'
+        required: true
+        default: 'chromium'
+        type: choice
+        options:
+          - 'chromium'
+          - 'firefox'
+          - 'webkit'
+          - 'all'
 
 jobs:
   quality-gates:
@@ -12,7 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
       
       - name: Set up Node.js LTS
         uses: actions/setup-node@v4
@@ -30,7 +64,7 @@ jobs:
         run: npx tsc --noEmit
 
   e2e-tests:
-    name: 🚀 Distributed E2E Test Execution
+    name: 🚀 Distributed Test Shard (${{ matrix.shard }}/4)
     needs: quality-gates
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -39,7 +73,8 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
       
       - name: Set up Node.js LTS
         uses: actions/setup-node@v4
@@ -50,11 +85,34 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Install Playwright Browsers with Dependencies
-        run: npx playwright install --with-deps chromium
+      # Cache Playwright browser binaries to speed up pipeline execution
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
 
-      - name: Execute Auth Setup & Test Shard
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+      - name: Install Playwright Browsers with OS Dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps
+
+      - name: Execute Playwright Tests with Sharding & Filters
+        run: |
+          CMD="npx playwright test --shard=${{ matrix.shard }}/4"
+
+          # Apply Tag Filter if selected in manual dispatch
+          if [ "${{ github.event.inputs.test_type }}" != "" ] && [ "${{ github.event.inputs.test_type }}" != "all" ]; then
+            CMD="$CMD --grep ${{ github.event.inputs.test_type }}"
+          fi
+
+          # Apply Browser Filter if selected in manual dispatch
+          if [ "${{ github.event.inputs.browser }}" != "" ] && [ "${{ github.event.inputs.browser }}" != "all" ]; then
+            CMD="$CMD --project=${{ github.event.inputs.browser }}"
+          fi
+
+          echo "Running command: $CMD"
+          eval $CMD
         env:
           BASE_URL: ${{ secrets.BASE_URL || 'https://opensource-demo.orangehrmlive.com' }}
           QA_USER_EMAIL: ${{ secrets.QA_USER_EMAIL || 'Admin' }}
@@ -68,5 +126,6 @@ jobs:
           name: playwright-report-shard-${{ matrix.shard }}
           path: |
             playwright-report/
+            allure-results/
             test-results/
           retention-days: 30

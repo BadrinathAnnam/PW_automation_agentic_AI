@@ -9,19 +9,19 @@
 ## 📊 Traceability & Coverage Matrix Summary
 | Quality Dimension | Test ID Range | Scenario Count | Risk Level |
 | :--- | :--- | :--- | :--- |
-| 1. Shift & Punch In/Out Operations | `TC-ATT-001` - `TC-ATT-008` | 8 | HIGH |
+| 1. Shift & Punch In/Out Operations | `TC-ATT-001` - `TC-ATT-009` | 9 | HIGH |
 | 2. Daily & Monthly Working Hour & OT Calculation | `TC-CALC-001` - `TC-CALC-010` | 10 | CRITICAL |
 | 3. Sunday Priority Overtime Calculation | `TC-SUN-001` - `TC-SUN-006` | 6 | CRITICAL |
 | 4. Mobile GPS & 500m Geofencing Tracking | `TC-GEO-001` - `TC-GEO-010` | 10 | HIGH |
-| 5. Field Visit Recording & Route History | `TC-FVD-001` - `TC-FVD-006` | 6 | MEDIUM |
+| 5. Field Visit Recording & Route History | `TC-FVD-001` - `TC-FVD-007` | 7 | MEDIUM |
 | 6. Leave Management, LOP & Sandwich Rules | `TC-LVE-001` - `TC-LVE-010` | 10 | HIGH |
 | 7. Daily Timesheet Workflow & Approvals | `TC-TMS-001` - `TC-TMS-009` | 9 | MEDIUM |
-| 8. Attendance Regularization & Manual Overrides | `TC-REG-001` - `TC-REG-003` | 3 | MEDIUM |
+| 8. Attendance Regularization & Settings Module | `TC-REG-001` - `TC-SET-001` | 4 | MEDIUM |
 | 9. Cross-Module Lifecycle & PIM Integrations | `TC-INT-PIM-01` - `TC-INT-PIM-03` | 3 | CRITICAL |
 | 10. Interlinked Triangulation & GPS Audit Anomalies | `TC-INT-LVE-01` - `TC-INT-FVD-02` | 5 | CRITICAL |
 | 11. Hardware, Network, Clock & Date-Boundary Traps | `TC-INT-HW-01` - `TC-EDGE-004` | 6 | HIGH |
-| 12. Security, XSS/SQLi, Replay Attacks & Payroll Audit | `TC-SEC-001` - `TC-SEC-010` | 10 | CRITICAL |
-| **Total Test Scenarios** | **All 12 Dimensions** | **86 Scenarios** | **100% Comprehensive** |
+| 12. Security, RBAC, Data-at-Rest & Reports | `TC-SEC-001` - `TC-SEC-012` | 13 | CRITICAL |
+| **Total Test Scenarios** | **All 12 Dimensions** | **92 Scenarios** | **100% Comprehensive** |
 
 ---
 
@@ -1234,7 +1234,91 @@
 
 ---
 
+### `TC-ATT-009`: Late Arrival Tagging in Flexible Attendance (Late Report vs Duration)
+- **1. Category & Tags:** Functional & Reporting `[@attendance, @late-punch]`
+- **2. Pre-Conditions:** Employee assigned to Shift 1 (07:00 AM - 04:00 PM); flexible attendance active.
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  Given employee assigned to Shift 1 punches in late at "08:30 AM" (90 minutes past shift start)
+  When employee works full duration until "05:30 PM" (9.0 hours worked)
+  Then daily regular hours are recorded as "9.00" hours with zero shortfall penalty
+  And the Attendance Late Report records entry: "Late by 90 mins (Shift start: 07:00 AM)"
+  ```
+- **4. Expected Outcome:** Full 9.0h duration credited without shortfall; late arrival tagged in Late Report.
+
+---
+
+### `TC-SET-001`: Settings Module: Configure Shift Grace Periods & Annual Leave Quotas
+- **1. Category & Tags:** Admin Settings `[@admin, @settings]`
+- **2. Pre-Conditions:** HR Admin accesses Settings Module (Section 2.8).
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  Given Sowmya (HR Admin) navigates to "Settings > Leave Settings & Shift Settings"
+  When she configures Casual Leave quota to 12 days and sets Shift 1 grace period to 15 minutes
+  And clicks "Save All Settings"
+  Then new employee leave allocations reflect 12 days Casual Leave
+  And punch-ins at 07:14 AM are classified as on-time without late penalty
+  ```
+- **4. Expected Outcome:** Settings successfully updated and enforced on downstream workflows.
+
+---
+
+### `TC-SEC-011`: Web Self-Service Access Control for Field Marketing Employees
+- **1. Category & Tags:** Security & RBAC `[@security, @rbac]`
+- **2. Pre-Conditions:** HR Admin configures employee "EMP-MKT-03" with "Web Self-Service = DISABLED".
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  Given employee "EMP-MKT-03" has web portal access disabled by HR policy
+  When employee navigates to web portal login page and logs in
+  Then web dashboard displays: "Web self-service is disabled for your role. Please use the mobile application"
+  And web punch-in and field visit recording actions are blocked
+  ```
+- **4. Expected Outcome:** Web portal access blocked for field employees with mobile-only policy.
+
+---
+
+### `TC-FVD-007`: Field Visit Follow-up Date Automated Reminder Trigger
+- **1. Category & Tags:** Workflow & Notification `[@field-visit, @notification]`
+- **2. Pre-Conditions:** Field visit scheduled with Next Follow-up Date "2026-09-15".
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  Given a field visit with Apollo Cradle has scheduled follow-up date "2026-09-15"
+  When the system calendar advances to "2026-09-15 at 08:00 AM"
+  Then the mobile application triggers a notification: "Follow-up reminder: Apollo Cradle visit scheduled today"
+  And task is added to employee's daily field schedule
+  ```
+- **4. Expected Outcome:** Automated follow-up reminder dispatched on scheduled date.
+
+---
+
+### `TC-RPT-004`: Multi-Dimensional Report Aggregations (By Hospital & By Employee)
+- **1. Category & Tags:** Reporting & Analytics `[@report, @analytics]`
+- **2. Pre-Conditions:** Monthly historical data for Marketing Team across 10 client hospitals.
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  Given HR Admin opens "Reports Module"
+  When she generates "Field Visits by Hospital" and "Timesheet Productivity by Employee"
+  Then report renders aggregated visit counts per hospital, total doctor engagements, and total billing hours
+  ```
+- **4. Expected Outcome:** Multi-dimensional reports generated accurately with zero missing aggregated rows.
+
+---
+
+### `TC-SEC-012`: Non-Functional: Database Data-at-Rest Encryption (AES-256)
+- **1. Category & Tags:** Non-Functional Security `[@security, @data-at-rest]`
+- **2. Pre-Conditions:** Database storage volume inspection.
+- **3. Scenario (Gherkin):**
+  ```gherkin
+  When database disk volumes and backup dumps are inspected for attendance and GPS tables
+  Then all GPS telemetry coordinates, employee passwords, and salary figures are encrypted using AES-256
+  And plain-text inspection reveals zero raw PII exposure
+  ```
+- **4. Expected Outcome:** AES-256 encryption verified at rest for database tables and backup archives.
+
+---
+
 ## 🎯 Final Sign-Off & Verification
 
-- **Master Coverage Verdict:** All **86 Scenarios** across 12 Dimensions now strictly follow the **4-Part Standardized Test Case Schema** (`Category & Tags`, `Pre-Conditions`, `Scenario (Gherkin)`, `Expected Outcome`).
+- **Master Coverage Verdict:** All **92 Scenarios** across 12 Dimensions strictly follow the **4-Part Standardized Test Case Schema** (`Category & Tags`, `Pre-Conditions`, `Scenario (Gherkin)`, `Expected Outcome`).
 - **Traceability Verification:** 100% indexed in [knowledge/traceability-matrix.json](file:///e:/Projects/Orange%20HRMS/playwright_framework/knowledge/traceability-matrix.json).
+
