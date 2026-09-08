@@ -6,11 +6,13 @@ dist/
 .tmp/
 
 # ==========================================
-# Playwright Specific Artifacts (Massive Files)
+# Playwright & Reporting Artifacts
 # ==========================================
 test-results/
 playwright-report/
 blob-report/
+allure-results/
+allure-report/
 playwright/.local-browsers/
 playwright/.auth/
 

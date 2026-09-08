@@ -9,6 +9,8 @@ import { AuthActions } from '@pageActions/auth.actions.js';
 import { PIMActions } from '@pageActions/pim.actions.js';
 import { AttendanceActions } from '@pageActions/attendance.actions.js';
 import { LeaveActions } from '@pageActions/leave.actions.js';
+import { DbClient } from '@utils/db/db.client.js';
+import { MockService } from '@utils/network/mock.service.js';
 
 // Define the comprehensive fixtures type
 type Fixtures = {
@@ -25,6 +27,12 @@ type Fixtures = {
   pimActions: PIMActions;
   attendanceActions: AttendanceActions;
   leaveActions: LeaveActions;
+
+  // Database Client Fixture
+  db: typeof DbClient;
+
+  // Network Mocking & Resilience Fixture
+  mockService: MockService;
 };
 
 // Extend the test object
@@ -61,6 +69,20 @@ export const test = base.extend<Fixtures>({
   leaveActions: async ({ page }, use) => {
     await use(new LeaveActions(page));
   },
+
+  // Database fixture
+  db: async ({}, use) => {
+    await use(DbClient);
+  },
+
+  // Network Mock Service fixture
+  mockService: async ({ page }, use) => {
+    const service = new MockService(page);
+    await use(service);
+    await service.unrouteAll();
+  },
 });
 
 export { expect } from '@playwright/test';
+export { DbClient } from '@utils/db/db.client.js';
+export { MockService } from '@utils/network/mock.service.js';

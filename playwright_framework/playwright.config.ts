@@ -9,7 +9,14 @@ dotenv.config();
 export default defineConfig({
   testDir: './tests',
   timeout: 30000,              // 30 seconds limit per individual test case
-  expect: { timeout: 5000 },   // 5 seconds limit for individual assertions
+  expect: { 
+    timeout: 5000,
+    toHaveScreenshot: {
+      maxDiffPixelRatio: 0.05,
+      threshold: 0.2,
+      animations: 'disabled',
+    },
+  },
   fullyParallel: true,         // Run ALL tests concurrently across CPU cores
   forbidOnly: !!process.env.CI,// Fail build if test.only is left in code on Jenkins
   retries: process.env.CI ? 2 : 0, // Retry failed tests twice on CI server only
