@@ -1,36 +1,47 @@
 pipeline {
     agent {
-        // Runs on a Docker container or a Jenkins agent equipped with Node.js
+        // Runs inside Microsoft official Playwright container
         docker { 
-            image 'mcr.microsoft.com/playwright:v1.49.0-noble' 
+            image 'mcr.microsoft.com/playwright:v1.49.0-jammy' 
+            args '--ipc=host --network=host'
         }
     }
 
     environment {
-        // Switch between QA, STAGING, or PRODUCTION dynamically
         TEST_ENV = 'QA'
         CI       = 'true'
+        DB_HOST  = 'localhost'
+        DB_PORT  = '5432'
+        DB_USER  = 'postgres'
+        DB_PASSWORD = 'password123'
+        DB_NAME  = 'orangehrm_practice'
     }
 
     stages {
         stage('Checkout Code') {
             steps {
-                // Pulls down the latest framework code from GitHub/GitLab
                 checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing project dependencies...'
-                // npm ci is faster and cleaner for CI servers than npm install
+                echo '📦 Installing project dependencies...'
                 sh 'npm ci'
+            }
+        }
+
+        stage('Pre-Flight Quality Gates') {
+            steps {
+                echo '🛡️ Validating Test Plan Schemas and TypeScript Types...'
+                sh 'npm run lint:plans'
+                sh 'npx tsc --noEmit'
             }
         }
 
         stage('Execute Playwright Tests') {
             steps {
-                echo "Running Playwright Automation Suites against ${TEST_ENV} (Sharded)..."
+                echo "🚀 Running Playwright Automation Suites against ${TEST_ENV} (Parallel Sharded)..."
                 script {
                     def shards = [1, 2, 3, 4]
                     def parallelSteps = [:]
@@ -49,9 +60,12 @@ pipeline {
 
     post {
         always {
-            echo 'Archiving test execution artifacts...'
+            echo '📊 Archiving test execution artifacts and publishing Allure report...'
             
-            // 1. Publishes the beautiful Playwright HTML Report directly onto the Jenkins dashboard
+            // 1. Generate Allure Report
+            sh 'npx allure generate allure-results --clean -o allure-report || true'
+
+            // 2. Publish HTML Report
             publishHTML(target: [
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
@@ -60,17 +74,22 @@ pipeline {
                 reportName: 'Playwright E2E HTML Report'
             ])
 
-            // 2. Safely backs up raw screenshots/videos/traces for debugging failures
+            // 3. Backup raw test traces, screenshots, and logs
             archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+
+            // 4. Dispatch Email Report & Alert
+            sh 'node scripts/send-email-report.js || true'
+
+            // 5. Dispatch Webhook Notification
+            sh 'node scripts/notify-ci-status.js || true'
         }
         
         success {
-            echo 'Success: All automated regression checks passed cleanly!'
+            echo '✅ Success: All automated regression checks passed cleanly!'
         }
         
         failure {
-            echo 'Alert: Regression failures detected in the test suite.'
-            // Optional: You can insert slackSend or mail steps here to notify the engineering team
+            echo '❌ Alert: Regression failures detected in the test suite.'
         }
     }
 }
