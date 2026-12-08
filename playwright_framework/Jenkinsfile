@@ -109,11 +109,17 @@ pipeline {
             dir('playwright_framework') {
                 echo '📊 Archiving test execution artifacts and publishing Allure report...'
 
-                // 1. Generate Allure Report
-                sh 'npx allure generate allure-results --clean -o allure-report || true'
+                // 1. Publish Interactive Allure Report & Trends
+                allure([
+                    includeProperties: false,
+                    jdk: '',
+                    commandline: 'allure',
+                    results: [[path: 'allure-results']]
+                ])
 
                 // 2. Publish HTML Report
                 publishHTML(target: [
+                    allowMissing: true,
                     alwaysLinkToLastBuild: true,
                     keepAll: true,
                     reportDir: 'playwright-report',
