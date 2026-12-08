@@ -7,15 +7,48 @@ pipeline {
         }
     }
 
+    parameters {
+        string(
+            name: 'TARGET_BRANCH',
+            defaultValue: 'feature/enterprise-testing-stack-and-cicd',
+            description: 'Git branch to verify before merging into main (e.g. feature/my-branch or main)'
+        )
+        choice(
+            name: 'TEST_ENV',
+            choices: ['QA', 'Staging', 'Demo'],
+            description: 'Target environment label'
+        )
+        string(
+            name: 'BASE_URL',
+            defaultValue: 'https://opensource-demo.orangehrmlive.com',
+            description: 'Application Base URL'
+        )
+        choice(
+            name: 'BROWSER',
+            choices: ['chromium', 'firefox', 'webkit', 'all'],
+            description: 'Playwright browser project to run'
+        )
+        choice(
+            name: 'TEST_TAG',
+            choices: ['all', '@smoke', '@regression', '@network', '@visual', '@performance'],
+            description: 'Filter tests by tag (or run all)'
+        )
+        booleanParam(
+            name: 'INCLUDE_DB_TESTS',
+            defaultValue: false,
+            description: 'Enable only if PostgreSQL is running and seeded on localhost:5432'
+        )
+    }
+
     environment {
-    TEST_ENV    = 'QA'
-    CI          = 'true'
-    BASE_URL    = 'https://opensource-demo.orangehrmlive.com'
-    DB_HOST     = 'localhost'
-    DB_PORT     = '5432'
-    DB_USER     = 'postgres'
-    DB_PASSWORD = 'password123'
-    DB_NAME     = 'orangehrm_practice'
+        TEST_ENV    = "${params.TEST_ENV ?: 'QA'}"
+        CI          = 'true'
+        BASE_URL    = "${params.BASE_URL ?: 'https://opensource-demo.orangehrmlive.com'}"
+        DB_HOST     = 'localhost'
+        DB_PORT     = '5432'
+        DB_USER     = 'postgres'
+        DB_PASSWORD = 'password123'
+        DB_NAME     = 'orangehrm_practice'
     }
 
     stages {
@@ -47,11 +80,29 @@ pipeline {
         stage('Execute Playwright Tests') {
             steps {
                 dir('playwright_framework') {
-                    echo "🚀 Running Playwright Automation Suites against ${TEST_ENV}..."
-                    sh 'npx playwright test --project=chromium --grep-invert @db'
-             }
-         }
-     }
+                    echo "🚀 Running Playwright Automation Suites against ${TEST_ENV} (${BASE_URL}) on branch ${params.TARGET_BRANCH ?: 'default'}..."
+                    script {
+                        def browser = params.BROWSER ?: 'chromium'
+                        def testTag = params.TEST_TAG ?: 'all'
+                        def includeDb = params.INCLUDE_DB_TESTS ?: false
+                        def cmd = 'npx playwright test'
+
+                        if (browser != 'all') {
+                            cmd += " --project=${browser}"
+                        }
+                        if (testTag != 'all') {
+                            cmd += " --grep ${testTag}"
+                        }
+                        if (!includeDb) {
+                            cmd += ' --grep-invert @db'
+                        }
+
+                        echo "Executing: ${cmd}"
+                        sh cmd
+                    }
+                }
+            }
+        }
  }
     post {
         always {
