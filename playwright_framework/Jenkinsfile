@@ -2,7 +2,7 @@ pipeline {
     agent {
         // Runs inside Microsoft official Playwright container
         docker { 
-            image 'mcr.microsoft.com/playwright:v1.49.0-jammy' 
+            image 'mcr.microsoft.com/playwright:v1.62.1-jammy' 
             args '--ipc=host --network=host'
         }
     }
@@ -109,15 +109,7 @@ pipeline {
             dir('playwright_framework') {
                 echo '📊 Archiving test execution artifacts and publishing Allure report...'
 
-                // 1. Publish Interactive Allure Report & Trends
-                allure([
-                    includeProperties: false,
-                    jdk: '',
-                    commandline: 'allure',
-                    results: [[path: 'allure-results']]
-                ])
-
-                // 2. Publish HTML Report
+                // 1. Publish HTML Report
                 publishHTML(target: [
                     allowMissing: true,
                     alwaysLinkToLastBuild: true,
@@ -125,6 +117,14 @@ pipeline {
                     reportDir: 'playwright-report',
                     reportFiles: 'index.html',
                     reportName: 'Playwright E2E HTML Report'
+                ])
+
+                // 2. Publish Interactive Allure Report & Trends
+                allure([
+                    includeProperties: false,
+                    jdk: '',
+                    commandline: 'Allure',
+                    results: [[path: 'allure-results']]
                 ])
 
                 // 3. Backup raw test traces, screenshots, and logs
