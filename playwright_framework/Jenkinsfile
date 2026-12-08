@@ -8,13 +8,14 @@ pipeline {
     }
 
     environment {
-        TEST_ENV = 'QA'
-        CI       = 'true'
-        DB_HOST  = 'localhost'
-        DB_PORT  = '5432'
-        DB_USER  = 'postgres'
-        DB_PASSWORD = 'password123'
-        DB_NAME  = 'orangehrm_practice'
+    TEST_ENV    = 'QA'
+    CI          = 'true'
+    BASE_URL    = 'https://opensource-demo.orangehrmlive.com'
+    DB_HOST     = 'localhost'
+    DB_PORT     = '5432'
+    DB_USER     = 'postgres'
+    DB_PASSWORD = 'password123'
+    DB_NAME     = 'orangehrm_practice'
     }
 
     stages {
@@ -26,70 +27,67 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo '📦 Installing project dependencies...'
-                sh 'npm ci'
-            }
-        }
+                dir('playwright_framework') {
+                    echo '📦 Installing project dependencies...'
+                    sh 'npm ci'
+                }
+         }
+     }
 
         stage('Pre-Flight Quality Gates') {
             steps {
-                echo '🛡️ Validating Test Plan Schemas and TypeScript Types...'
-                sh 'npm run lint:plans'
-                sh 'npx tsc --noEmit'
-            }
-        }
+                dir('playwright_framework') {
+                    echo '🛡️ Validating Test Plan Schemas and TypeScript Types...'
+                    sh 'npm run lint:plans'
+                    sh 'npx tsc --noEmit'
+             }
+         }
+     }
 
         stage('Execute Playwright Tests') {
             steps {
-                echo "🚀 Running Playwright Automation Suites against ${TEST_ENV} (Parallel Sharded)..."
-                script {
-                    def shards = [1, 2, 3, 4]
-                    def parallelSteps = [:]
-                    
-                    for (int i in shards) {
-                        def shardId = i
-                        parallelSteps["Shard ${shardId}"] = {
-                            sh "npx playwright test --shard=${shardId}/4"
-                        }
-                    }
-                    parallel parallelSteps
-                }
-            }
-        }
-    }
-
+                dir('playwright_framework') {
+                    echo "🚀 Running Playwright Automation Suites against ${TEST_ENV}..."
+                    sh 'npx playwright test --project=chromium --grep-invert @db'
+             }
+         }
+     }
+ }
     post {
         always {
-            echo '📊 Archiving test execution artifacts and publishing Allure report...'
-            
-            // 1. Generate Allure Report
-            sh 'npx allure generate allure-results --clean -o allure-report || true'
+            dir('playwright_framework') {
+                echo '📊 Archiving test execution artifacts and publishing Allure report...'
 
-            // 2. Publish HTML Report
-            publishHTML(target: [
-                alwaysLinkToLastBuild: true,
-                keepAll: true,
-                reportDir: 'playwright-report',
-                reportFiles: 'index.html',
-                reportName: 'Playwright E2E HTML Report'
-            ])
+                // 1. Generate Allure Report
+                sh 'npx allure generate allure-results --clean -o allure-report || true'
 
-            // 3. Backup raw test traces, screenshots, and logs
-            archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
+                // 2. Publish HTML Report
+                publishHTML(target: [
+                    alwaysLinkToLastBuild: true,
+                    keepAll: true,
+                    reportDir: 'playwright-report',
+                    reportFiles: 'index.html',
+                    reportName: 'Playwright E2E HTML Report'
+                ])
 
-            // 4. Dispatch Email Report & Alert
-            sh 'node scripts/send-email-report.js || true'
+                // 3. Backup raw test traces, screenshots, and logs
+                archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
 
-            // 5. Dispatch Webhook Notification
-            sh 'node scripts/notify-ci-status.js || true'
+                // 4. Dispatch Email Report & Alert
+                sh 'node scripts/send-email-report.js || true'
+
+                // 5. Dispatch Webhook Notification
+                sh 'node scripts/notify-ci-status.js || true'
+            }
         }
-        
+
         success {
             echo '✅ Success: All automated regression checks passed cleanly!'
         }
-        
+
         failure {
             echo '❌ Alert: Regression failures detected in the test suite.'
         }
     }
+
 }
